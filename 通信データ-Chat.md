@@ -11,7 +11,7 @@
     * `// this.uniqueId + uniqueIdSeparator + this.strictlyUniqueId;`
 
 ## 出力
-なし。
+（執筆中）
 
 # sendDiceBotChatMessage
 
@@ -29,7 +29,7 @@
 * **isNeedResult**: `true`
 
 ## 出力
-なし。
+（執筆中）
 
 # sendChatMessageAll
 
@@ -42,7 +42,7 @@
 * **uniqueId**: `getStrictlyUniqueId()`
 
 ## 出力
-なし。
+（執筆中）
 
 # deleteChatLog
 
@@ -50,4 +50,4 @@
 なし。
 
 ## 出力
-なし。
+（執筆中）
