@@ -32,6 +32,7 @@
 
 # removeResource
 
+## 入力
 * **resourceId**: `resourceId`
 
 ## 出力
