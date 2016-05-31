@@ -108,7 +108,7 @@
 
 ## 入力
 * **mountName**: `mountName`
-* **mountId**: `id\_`
+* **mountId**: `id_`
 * **isShuffle**: `isShuffle`
 
 ## 出力
