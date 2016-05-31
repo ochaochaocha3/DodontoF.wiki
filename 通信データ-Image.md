@@ -1,3 +1,5 @@
+画像関連のコマンド。
+
 # changeImageTags
 
 ## 入力
