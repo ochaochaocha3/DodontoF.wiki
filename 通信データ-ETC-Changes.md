@@ -1,3 +1,5 @@
+その他変更を行うコマンド。
+
 # changeRoundTime
 * **round**: `round`
 * **initiative**: `initiative`
