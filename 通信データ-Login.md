@@ -17,7 +17,7 @@
 * **isCommet**: 定期更新（refresh）時に、サーバで更新を待つか、待たずに即座に応答を返すかのフラグ。falseなら待たない。
 * **version**: サーバのバージョンを示す文字列。クライアント側と一致しているかを検証するのに使います。
 * **playRoomMaxNumber**: 部屋の最大番号。部屋番号は0スタートのため、最小値は0（1部屋の場合）。
-* **warning**: ログイン人数が上限を超えたなどのワーニングがある場合、情報が格納されます。エラーがない場合にはから文字となります。
+* **warning**: ログイン人数が上限を超えたなどのワーニングがある場合、情報が格納されます。エラーがない場合には空文字となります。
 * **playRoomGetRangeMax**: `$playRoomGetRangeMax`
 * **allLoginCount**: `allLoginCount.to_i`
 * **limitLoginCount**: `$limitLoginCount`
