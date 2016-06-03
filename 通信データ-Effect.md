@@ -44,7 +44,6 @@ up,left / up,right / up / center / right / left の6方向。
 立ち絵の左端からの位置（0～12）
 * **motion**  
 立ち絵に掛ける効果。文字列で指定。zoom：拡大～縮小を繰り返す、shake：小刻みに縦揺れ、walk：上下左右にゆるやかに揺れる。
-
 ## 出力
 なし。
 
@@ -53,7 +52,6 @@ up,left / up,right / up / center / right / left の6方向。
 エフェクトの変更
 ## 入力
 addEffectと同一。
-
 ## 出力
 なし。
 
@@ -62,8 +60,6 @@ addEffectと同一。
 ## 入力
 エフェクトの一括変更。順番を入れ替えるのに使用。  
 変更するエフェクトの情報の配列。個々の情報はaddEffectと同一。
-
-
 ## 出力
 なし。
 

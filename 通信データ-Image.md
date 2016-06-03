@@ -2,7 +2,6 @@
 
 # changeImageTags
 画像のタグ情報の更新
-
 ## 入力
 * **source**  
 タグを操作する対象となる画像のURL文字列
