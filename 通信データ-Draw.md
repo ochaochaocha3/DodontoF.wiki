@@ -3,13 +3,22 @@
 # drawOnMap
 
 ## 入力
-* **data**: array
+* **data**  
+マップに書き込む線の情報。1次元配列で、先頭0番目の要素のみ特殊。
+0番目の要素：
+　type："line" もしくは "erase"。linなら通常の線描写。eraseだと「塗った個所の線が消える」という挙動に。
+　weight：線の太さ
+　color：線の色。0xFFFFFまでの数値。
+1番目以降の要素：
+　線の座標軸を示す[x, y]の配列。
+具体例）
+　[{"type":"line", "weight":3, "color":65535}, [0, 1], [0, 2], [1, 2]....]
 
 ## 出力
 なし。
 
 # clearDrawOnMap
-
+マップに書き込んだ線の全削除。
 ## 入力
 なし。
 
@@ -17,11 +26,10 @@
 なし。
 
 # undoDrawOnMap
-
+マップに書き込んだ直前の線を取り消す。
 ## 入力
 なし。
 
 ## 出力
-```ruby
-result['data'] = draws.pop
-```
+取り消した線の情報。drawOnMapの入力データdataと同じ情報。  
+この情報を再度 drawOnMap に渡すことでundoのredoが可能。

@@ -1,27 +1,27 @@
 データ保存関連のコマンド。
 
 # save
-
+部屋の情報の保存。
+サーバ側にファイルが生成されるので、クライアント側でそのファイルを取得する必要があります。
 ## 入力
-```actionscript
-var obj:Object = getParamObject("save" saveFileExtension "extension")
-```
+* **extension**  
+セーブファイルの拡張しの指定。現状の「どどんとふ」では .save 固定。
 
 ## 出力
-```ruby
-result["result"] = "OK"
-result["saveFileName"] = saveFileName
-```
+* **result**  
+成功の場合は"OK"が返ります。エラーの場合はエラーを示す言語キーワードが返ります。
+* **saveFileName**  
+セーブファイルの生成されたURL。
 
 # saveMap
-
+マップ情報の保存。
+サーバ側にファイルが生成されるので、クライアント側でそのファイルを取得する必要があります。
 ## 入力
-```actionscript
-var obj:Object = getParamObject("saveMap" mapSaveFileExtension "extension")
-```
+* **extension**  
+マップ用セーブファイルの拡張しの指定。現状の「どどんとふ」では .msv 固定。
 
 ## 出力
-```ruby
-result["result"] = "OK"
-result["saveFileName"] = saveFileName
-```
+* **result**  
+成功の場合は"OK"が返ります。エラーの場合はエラーを示す言語キーワードが返ります。
+* **saveFileName**  
+セーブファイルの生成されたURL。

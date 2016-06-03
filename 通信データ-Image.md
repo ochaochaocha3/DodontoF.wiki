@@ -1,46 +1,59 @@
 画像関連のコマンド。
 
 # changeImageTags
+画像のタグ情報の更新
 
 ## 入力
-```actionscript
-//changeImageTags(data:Object)
-```
+* **source**  
+タグを操作する対象となる画像のURL文字列
+* **tagInfo**  
+以下の情報を持つハッシュ
+ * **tags**  
+ タグ文字列。複数個のタグを持つ場合はスペースで区切りこのデータ１つにまとめます。
+ * **password**  
+ 画像に付与するパスワード文字列。なしの場合は空文字。
 
-# 出力
+## 出力
 なし。
 
-# sendFileBytesUpload
+# uploadReplayData
+ファイルのアップロード用コマンド
 
 ## 入力
-```actionscript
-sendFileBytesUpload(fileReference:FileReference
-commandName:String
-data:Object = null
-resultFunction:Function = null):void {
-    data["fileData"] = fileReference.data;
-    data["fileName"] = fileReference.name;
-    
-    var obj:Object = getParamObject(commandName data);
-```
+* **fileName**  
+ファイル名
+* **fileData**  
+アップロードするファイルのバイナリデータ。
 
 ## 出力
-（執筆中）
+* **resultText**  
+成功の場合は"OK"が返ります。エラーの場合はエラーを示す言語キーワードが返ります。
 
 # uploadImageData
-
-## 出力
-（執筆中）
-
-## 出力
-```ruby
-result["resultText"]=> "OK"
-```
-
-# deleteImage
+画像ファイルのアップロード用コマンド
 
 ## 入力
-* **imageUrlList**: `imageUrlList`
+* **imageFileName**  
+ファイル名
+* **imageData**  
+アップロードする画像のバイナリデータ。
+* **smallImageData**  
+アップロードする画像のサムネイル表示用バイナリデータ。
 
 ## 出力
-（執筆中）
+* **resultText**  
+成功の場合は"OK"が返ります。エラーの場合はエラーを示す言語キーワードが返ります。
+
+# deleteImage
+画像の削除用コマンド
+
+## 入力
+* **imageUrlList**  
+削除対象となる画像のURLの配列。
+
+## 出力
+* **resultText**  
+成功した場合は
+"N個のファイルを削除しました。"
+といった実施結果のメッセージが。
+失敗時はエラーメッセージが格納されます。
