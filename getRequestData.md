@@ -143,3 +143,23 @@ def analyzeCommand
     saveSelectFiles( selectTypes, extension)
   end
 ```
+
+## getNewFileName:3537, 3539
+```ruby
+  #新規ファイル名。reqにroomNumberを持っていた場合、ファイル名に付加するようにする
+  def getNewFileName(fileName, preFix = "")
+    @newFileNameIndex ||= 0
+    
+    extName = getAllowedFileExtName(fileName)
+    
+    if( extName.nil? )
+      raise "invalidFileNameExtension\t#{fileName}"
+    end
+    
+    @logger.debug(extName, "extName")
+    
+    roomNumber  = getRequestData('roomNumber')
+    if( roomNumber.nil? )
+      roomNumber  = getRequestData('room')
+    end
+```
