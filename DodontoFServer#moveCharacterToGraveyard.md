@@ -1,4 +1,4 @@
-より簡潔にできる。
+DodontoFServer#moveCharacterToGraveyard はより簡潔にできる。
 
 ```ruby
 def moveCharacterToGraveyard(character, saveData)
@@ -7,4 +7,4 @@ def moveCharacterToGraveyard(character, saveData)
 end
 ```
 
-ここに限らず、リングバッファのように配列を使う（pushして古い要素を追い出す）場合には `Array#last` を使えばループが不要になる。
+ここに限らず、リングバッファのように配列を使う（pushして古い要素を追い出す）場合には Array#last を使えばループが不要になる。
