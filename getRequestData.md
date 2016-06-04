@@ -32,3 +32,39 @@ def initialize(saveDirInfo, cgiParams)
 def analyzeCommand
   commandName = getRequestData('cmd')
 ```
+
+## analyzeWebInterfaceCatched:876, 883
+```ruby
+  def analyzeWebInterfaceCatched
+    @logger.debug("analyzeWebInterfaceCatched begin")
+    
+    @isWebIf = true
+    @isJsonResult = true
+    
+    commandName = getRequestData('webif')
+    @logger.debug(commandName, 'commandName')
+    
+    if( isInvalidRequestParam(commandName) )
+      return nil
+    end
+    
+    marker = getRequestData('marker')
+```
+
+## getWebIfLoginInfo:969
+```ruby
+  def getWebIfLoginInfo
+    uniqueId = getRequestData('uniqueId')
+    uniqueId ||= createUniqueId()
+    return {'uniqueId' => uniqueId}
+  end
+```
+
+## loginOnWebInterface:987
+```ruby
+  def loginOnWebInterface
+    @logger.debug('loginOnWebInterface Begin')
+    
+    roomNumber = getRoomNumberOnWebInterface
+    password = getRequestData('password')
+```
