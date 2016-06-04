@@ -18,11 +18,13 @@ namespace DodontoF {
 
     class FunctionalCommand {
       name : String
+      function : Proc
       execute(server : DodontoFServer, args : Hash)
     }
 
     class ProceduralCommand {
       name : String
+      procedure : Proc
       execute(server : DodontoFServer, args : Hash)
     }
 
