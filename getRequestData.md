@@ -33,7 +33,7 @@ def initialize(saveDirInfo, cgiParams)
 ```
 
 ## analyzeCommand:739
-このメソッド自体を使用しなくなる予定。
+このメソッドは使用しなくなる予定。
 
 ```ruby
 def analyzeCommand
@@ -41,7 +41,7 @@ def analyzeCommand
 ```
 
 ## analyzeWebInterfaceCatched:876, 883
-このメソッド自体を使用しなくなる予定。
+このメソッドは使用しなくなる予定。
 
 ```ruby
   def analyzeWebInterfaceCatched
@@ -85,6 +85,8 @@ def analyzeCommand
 ```
 
 ## setJsonpCallBack:1027
+このメソッドは使用しなくなる予定。
+
 ```ruby
   def setJsonpCallBack
     callBack = getRequestData('callback')
