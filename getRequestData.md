@@ -1,3 +1,5 @@
+このメソッドがあるせいで、コマンド定義をなかなかサーバーから離せない。できるだけメソッド引数でメッセージデータを渡すようにし、サーバーへの依存度を下げる。
+
 # v1.48.07でgetRequestDataを呼んでいるメソッド
 
 ## initialize:175
@@ -15,6 +17,9 @@ def initialize(saveDirInfo, cgiParams)
 ```
 
 ## getCommandSender:661
+
+`getCommandSenderFromCommandArgs` メソッドの新設で使用しないようにできそう。
+
 ```ruby
   def getCommandSender
     if( @commandSender.nil? )
