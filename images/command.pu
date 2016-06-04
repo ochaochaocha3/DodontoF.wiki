@@ -30,6 +30,9 @@ namespace DodontoF {
     CommandTable ..> CommandNotFoundError
     CommandTable "0..1" *--> "n" ICommand
 
+    CommandTable <.. ClientCommands : <<include>
+    CommandTable <.. WebIfCommands : <<include>
+
     ICommand <|.. FunctionalCommand
     ICommand <|.. ProceduralCommand
   }
