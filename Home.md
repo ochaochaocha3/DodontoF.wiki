@@ -9,3 +9,4 @@
 
 * [[SaveDirInfo.new]]
 * [[SaveDirInfoMySqlクラス]]
+* [[DodontoFServer#moveCharacterToGraveyard]]
