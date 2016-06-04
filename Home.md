@@ -4,3 +4,4 @@
 * [[DodontoFServerのメソッドの役割]]
 * [[クライアントコマンド作業表]]
 * [[WebIfコマンド作業表]]
+* [[SaveDirInfo.new]]
