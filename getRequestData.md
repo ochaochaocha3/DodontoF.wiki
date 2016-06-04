@@ -1,5 +1,34 @@
 このメソッドがあるせいで、コマンド定義をなかなかサーバーから離せない。できるだけメソッド引数でメッセージデータを渡すようにし、サーバーへの依存度を下げる。
 
+```ruby
+  # 指定したキーの値を返す
+  #
+  # Web インターフェースの場合はクエリ文字列からの値の取得を試みる
+  # @param [String] key キー
+  # @return [Object]
+  # @return [nil]
+  def getRequestData(key)
+    @logger.debug(key, "getRequestData key")
+
+    valueFromCgiParams = @cgiParams[key]
+    @logger.debug(@cgiParams, "@cgiParams")
+    @logger.debug(valueFromCgiParams, "getRequestData valueFromCgiParams")
+
+    unless valueFromCgiParams.nil?
+      @logger.debug(valueFromCgiParams, "getRequestData result cgiParams")
+      return valueFromCgiParams
+    end
+
+    return nil unless @isWebIf
+
+    # Web インターフェースの場合
+    valueWebIf = getRawCGIValue(key)
+
+    @logger.debug(valueWebIf, "getRequestData result WebIF")
+    return valueWebIf
+  end
+```
+
 # v1.48.07でgetRequestDataを呼んでいるメソッド
 
 ## initialize:175
