@@ -125,6 +125,8 @@ def analyzeCommand
 ```
 
 ## getParamsFromRequestData:1778
+これに依存するメソッドが多い。最終的に一切使わないように変える。
+
 ```ruby
   def getParamsFromRequestData()
     params = getRequestData('params')
