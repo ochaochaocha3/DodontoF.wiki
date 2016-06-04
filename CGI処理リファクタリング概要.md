@@ -37,6 +37,9 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 メッセージ〜レスポンスは、クライアントから、WebIfから受信した場合それぞれで内容が異なるので、インターフェースを揃えて異なるクラスにする。さらに、それらを適切に組み合わせる必要があるため、クライアントおよびWebIf用にそれぞれAbstract Factoryが必要となる。このAbstract Factoryを**DodontoF::HttpResponseElementFactory**モジュールにまとめる。
 
 ## HTTPリクエスト解析結果
+
+![HttpRequestParseResult](images/http_request_parse_result.png)
+
 **DodontoF::HttpRequestParseResult**クラス。主な役割はメッセージデータの格納。そのほかに以下を含める。
 
 * HTTPメソッド
@@ -46,6 +49,9 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 さらに、HTTPメソッドがPOSTまたはGETでない場合は無効とし、エラーであることを示せるようにする。
 
 ## メッセージ
+
+![Message module](images/message.png)
+
 **DodontoF::Message**モジュール以下。HTTPリクエスト解析結果に含まれているメッセージデータを解釈し、主にコマンド名と引数を格納する。そのほか、HTTPレスポンス生成時に必要な以下の情報を含める。
 
 * JSONPを使うか
@@ -58,6 +64,9 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 * Null Object：**DodontoF::Message::NilMessage**
 
 ## コマンド
+
+![Command module](images/command.png)
+
 **DodontoF::Command**モジュール以下。
 
 ### コマンドクラス

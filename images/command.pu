@@ -1,0 +1,38 @@
+@startuml
+
+class StandardError
+
+namespace DodontoF {
+  namespace Command {
+    abstract class CommandTable <<module>> {
+      {static} included(base : Class) : void
+      defineFuncCommand(name : String, &block : Proc) : FunctionalCommand
+      defineProcCommand(name : String, &block : Proc) : ProceduralCommand
+      fetch(name : String) : ICommand
+    }
+
+    interface ICommand {
+      {abstract} name : String
+      {abstract} execute(server : DodontoFServer, args : Hash)
+    }
+
+    class FunctionalCommand {
+      name : String
+      execute(server : DodontoFServer, args : Hash)
+    }
+
+    class ProceduralCommand {
+      name : String
+      execute(server : DodontoFServer, args : Hash)
+    }
+
+    .StandardError <|-- CommandNotFoundError
+    CommandTable ..> CommandNotFoundError
+    CommandTable "0..1" *--> "n" ICommand
+
+    ICommand <|.. FunctionalCommand
+    ICommand <|.. ProceduralCommand
+  }
+}
+
+@enduml

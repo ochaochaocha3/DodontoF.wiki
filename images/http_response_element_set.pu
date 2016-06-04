@@ -1,0 +1,11 @@
+@startuml
+
+namespace DodontoF {
+  class HttpResponseElementSet {
+    {static} withNilMessage(httpRequestParseResult : HttpRequestParseResult, response : Response::IResponse) : HttpResponseElementSet
+    httpRequestParseResult : HttpRequestParseResult
+    message : Message::AbstractMessage
+    response : Response::IResponse
+  }
+}
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+
+namespace DodontoF {
+  namespace Message {
+    abstract class AbstractMessage {
+      {abstract} {static} fromHash(hash : Hash) : AbstractMessage
+      {abstract} addMarker?() : Boolean
+      {abstract} jsonp?() : Boolean
+      commandSpecified?() : Boolean
+      commandName : String, nil
+      args : Hash
+    }
+
+    class MessageFromClient {
+      {static} fromHash(hash : Hash) : MessageFromClient
+      addMarker?() : Boolean
+      jsonp?() : Boolean
+    }
+
+    class MessageFromWebIf {
+      {static} fromHash(hash : Hash) : MessageFromClient
+      addMarker?() : Boolean
+      jsonp?() : Boolean
+      addMarker : Boolean
+      jsonpCallbackFuncName : String, nil
+    }
+
+    class NilMessage <<Null Object>> <<Singleton>> {
+      {static} instance() : NilMessage
+      {static} fromHash(hash : Hash) : MessageFromClient
+      addMarker?() : Boolean
+      jsonp?() : Boolean
+    }
+
+    AbstractMessage <|-- MessageFromClient
+    AbstractMessage <|-- MessageFromWebIf
+    AbstractMessage <|-- NilMessage
+  }
+}
+
+@enduml

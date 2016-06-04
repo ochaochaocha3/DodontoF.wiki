@@ -1,0 +1,13 @@
+@startuml
+
+namespace DodontoF {
+  class HttpRequestParseResult {
+    httpMethod : String
+    messageData : Hash
+    webIf : Boolean
+    exception : StandardError, nil
+    validHttpMethod?(void) : Boolean
+    webIf?(void) : Boolean
+  }
+}
+@enduml
