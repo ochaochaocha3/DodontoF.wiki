@@ -112,3 +112,34 @@ def analyzeCommand
     return text
   end
 ```
+
+## getParamsFromRequestData:1778
+```ruby
+  def getParamsFromRequestData()
+    params = getRequestData('params')
+    @logger.debug(params, "params")
+    return params
+  end
+```
+
+## save:2519
+```ruby
+  def save()
+    isAddPlayRoomInfo = true
+    extension = getRequestData('extension')
+    
+    addInfos = {}
+    addInfos[$diceBotTableSaveKey] = getDiceTableData()
+    
+    saveSelectFiles($saveFiles.keys, extension, isAddPlayRoomInfo, addInfos)
+  end
+```
+
+## saveMap:2535
+```ruby
+  def saveMap()
+    extension = getRequestData('extension')
+    selectTypes = ['map', 'characters']
+    saveSelectFiles( selectTypes, extension)
+  end
+```
