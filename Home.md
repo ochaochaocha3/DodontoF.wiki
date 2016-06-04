@@ -14,3 +14,4 @@
 * [[SaveDirInfoMySqlクラス]]
 * [[DodontoFServer#moveCharacterToGraveyard]]
 * [[getRequestData]]
+* [[getWebIfRequest関連]]
