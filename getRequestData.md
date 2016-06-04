@@ -68,3 +68,47 @@ def analyzeCommand
     roomNumber = getRoomNumberOnWebInterface
     password = getRequestData('password')
 ```
+
+## getRoomNumberOnWebInterface:1008
+```ruby
+  def getRoomNumberOnWebInterface
+    roomNumberText = getRequestData('room')
+```
+
+## setJsonpCallBack:1027
+```ruby
+  def setJsonpCallBack
+    callBack = getRequestData('callback')
+```
+
+## getWebIfChatText:1081
+```ruby
+  def getWebIfChatText
+    @logger.debug("getWebIfChatText begin")
+    
+    time= getWebIfRequestNumber('time', -1)
+    if( time != -1 )
+      saveData = getWebIfChatTextFromTime(time)
+    else
+      seconds = getRequestData('sec')
+      saveData = getWebIfChatTextFromSecond(seconds)
+    end
+    
+    saveData['result'] = 'OK'
+    
+    return saveData
+  end
+```
+
+## getWebIfRequestText:1310
+```ruby
+  def getWebIfRequestText(key, default = '')
+    text = getRequestData(key)
+    
+    if( text.nil? or text.empty? )
+      text = default
+    end
+    
+    return text
+  end
+```
