@@ -4,4 +4,8 @@
 * [[DodontoFServerのメソッドの役割]]
 * [[クライアントコマンド作業表]]
 * [[WebIfコマンド作業表]]
+
+# 細かい話
+
 * [[SaveDirInfo.new]]
+* [[SaveDirInfoMySqlクラス]]
