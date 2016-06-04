@@ -33,12 +33,16 @@ def initialize(saveDirInfo, cgiParams)
 ```
 
 ## analyzeCommand:739
+このメソッド自体を使用しなくなる予定。
+
 ```ruby
 def analyzeCommand
   commandName = getRequestData('cmd')
 ```
 
 ## analyzeWebInterfaceCatched:876, 883
+このメソッド自体を使用しなくなる予定。
+
 ```ruby
   def analyzeWebInterfaceCatched
     @logger.debug("analyzeWebInterfaceCatched begin")
