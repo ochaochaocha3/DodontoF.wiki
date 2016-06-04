@@ -4,13 +4,16 @@
 
 # リクエスト〜レスポンスの流れ
 
-正常時は以下のようにする。
+リクエスト〜レスポンスの流れは以下のようにする。
 
-1. 受信したHTTPリクエストを解析する。
-2. HTTPリクエスト解析結果を利用して、適切なコマンドを実行する。
-3. HTTPレスポンスとして返す。
+1. 受信したHTTPリクエストを解析し、「HTTPリクエスト解析結果」を得る。
+2. HTTPリクエスト解析結果を利用して、適切なコマンドを実行する。「HTTPレスポンス構成要素集合」が得られる。
+3. HTTPレスポンス構成要素集合を利用してHTTPレスポンスを生成し、返す。
 
-このうち 2. についてはCGI処理を自前で書く場合とSinatraアプリとして書く場合とで共通になるので、抽出する。
+このうち 2. についてはCGI処理を自前で書く場合とSinatraアプリとして書く場合とで共通になるので、抽出する。以上で出てきた概念は以下のようにまとめる。
+
+* HTTPリクエスト解析結果：**DodontoF::HttpRequestParseResult**クラス
+* HTTPレスポンス構成要素集合：**DodontoF::HttpResponseElementSet**クラス
 
 # HTTPリクエスト解析結果を利用したコマンド実行
 
@@ -31,7 +34,7 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 * レスポンス：**DodontoF::Response**モジュール以下にまとめる。
 * HTTPレスポンス構成要素集合：**DodontoF::HttpResponseElementSet**クラス
 
-メッセージ〜レスポンスは、クライアントから、WebIfから受信した場合それぞれで内容が異なるのでサブクラス化する。さらに、それらを適切に組み合わせる必要があるため、クライアントおよびWebIf用にそれぞれAbstractFactoryが必要となる。このAbstract Factoryを**DodontoF::HttpResponseElementFactory**モジュールにまとめる。
+メッセージ〜レスポンスは、クライアントから、WebIfから受信した場合それぞれで内容が異なるので、インターフェースを揃えて異なるクラスにする。さらに、それらを適切に組み合わせる必要があるため、クライアントおよびWebIf用にそれぞれAbstract Factoryが必要となる。このAbstract Factoryを**DodontoF::HttpResponseElementFactory**モジュールにまとめる。
 
 ## HTTPリクエスト解析結果
 **DodontoF::HttpRequestParseResult**クラス。主な役割はメッセージデータの格納。そのほかに以下を含める。
@@ -43,9 +46,30 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 さらに、HTTPメソッドがPOSTまたはGETでない場合は無効とし、エラーであることを示せるようにする。
 
 ## メッセージ
-**DodontoF::Command**モジュール以下。HTTPリクエスト解析結果に含まれているメッセージデータを解釈し、主にコマンド名と引数を格納する。そのほか、HTTPレスポンス生成時に必要な以下の情報を含める。
+**DodontoF::Message**モジュール以下。HTTPリクエスト解析結果に含まれているメッセージデータを解釈し、主にコマンド名と引数を格納する。そのほか、HTTPレスポンス生成時に必要な以下の情報を含める。
 
 * JSONPを使うか
 * CGI広告埋め込み対策のマーカーを追加するか
 
-メッセージデータの解釈の仕方はメッセージがクライアントからの場合とWebIfからの場合とで異なるため、その違いでサブクラス化する。また、HTTPリクエスト解析で失敗した場合にも情報が必要となるため、Null Objectを示すサブクラスを作る。
+メッセージデータの解釈の仕方はメッセージがクライアントからの場合とWebIfからの場合とで異なるため、インターフェースを揃えてそれぞれ異なるクラスにする。また、HTTPリクエスト解析で失敗した場合にも情報が必要となるため、Null Objectを示すクラスを作る。以下にクラス名を示す。
+
+* クライアントからのメッセージ：**DodontoF::Message::MessageFromClient**
+* WebIfからのメッセージ：**DodontoF::Message::MessageFromWebIf**
+* Null Object：**DodontoF::Message::NilMessage**
+
+## コマンド
+**DodontoF::Command**モジュール以下。
+
+### コマンドクラス
+竹流さんと白茶さんが推していた、値を「返す」・「返さない」コマンドに対応する概念を導入する。Pascalに倣い、値を返すコマンドを「関数型コマンド（functional command）」、値を返さないコマンドを「手続き型コマンド（procedural command）」と呼ぶことにする。それらのクラス名を以下に示す。
+
+* 関数型コマンド：**DodontoF::Command::FunctionalCommand**
+* 手続き型コマンド：**DodontoF::Command::ProceduralCommand**
+
+どちらもProcインスタンスを保有し、「実行する」ことができる。
+
+### コマンド表
+まず、クライアントからの場合とWebIfからの場合とで有効なコマンドの集合が異なるため、それぞれについてコマンド名と手続きの対応表を作る。対応表からコマンド名でコマンドのインスタンスを引けるようにする。それらのクラス名を以下に示す。
+
+* クライアントコマンドの集合：**DodontoF::Command::ClientCommands**
+* WebIfコマンドの集合：**DodontoF::Command::WebIfCommands**
