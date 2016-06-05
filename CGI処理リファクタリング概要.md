@@ -34,7 +34,7 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 * レスポンス：**DodontoF::Response**モジュール以下にまとめる。
 * HTTPレスポンス構成要素集合：**DodontoF::HttpResponseElementSet**クラス
 
-メッセージ〜レスポンスは、クライアントから、WebIfから受信した場合それぞれで内容が異なるので、インターフェースを揃えて異なるクラスにする。さらに、それらを適切に組み合わせる必要があるため、クライアントおよびWebIf用にそれぞれAbstract Factoryが必要となる。このAbstract Factoryを**DodontoF::HttpResponseElementFactory**モジュールにまとめる。
+メッセージ〜レスポンスは、クライアントから、WebIfから受信した場合それぞれで内容が異なるので、インターフェースを揃えて異なるクラスにする。<del datetime="2016-06-05T17:30+09:00">さらに、それらを適切に組み合わせる必要があるため、クライアントおよびWebIf用にそれぞれAbstract Factoryが必要となる。このAbstract Factoryを**DodontoF::HttpResponseElementFactory**モジュールにまとめる。</del><ins datetime="2016-06-05T17:30+09:00">適切に組み合わせるため、`[message, commandTable, responseModule]` の3要素タプルをCommandExecutorの実行メソッドの中で使う（条件はWebIfかどうかのみで、また判定は1回のみなのでクラスを作るほどではない）。</ins>
 
 ## HTTPリクエスト解析結果
 
