@@ -82,3 +82,21 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 
 * クライアントコマンドの集合：**DodontoF::Command::ClientCommands**
 * WebIfコマンドの集合：**DodontoF::Command::WebIfCommands**
+
+## レスポンス
+![Response module](images/response.png)
+
+**DodontoF::Response**モジュール以下。コマンド実行結果のHashとHTTPステータスコードを含む。
+
+レスポンスの種類を以下に示す。種類が同じでも、クライアントからの場合とWebIfからの場合とで内容が異なるときがある。なお、実際にはすべてのクラス名の前に「**DodontoF::Response::**」が付いている。
+
+| 種類 | クラス名 | HTTPステータスコード | 備考 |
+|------|----------|----------------------|------|
+| 無効なHTTPメソッド | **InvalidHttpMethodResponse** | 405 Method Not Allowed | HEADメソッド等が送られてきた場合 |
+| HTTPリクエスト解析エラー | **HttpRequestParseErrorResponse** | 400 Bad Request | 例外の内容を含む |
+| MessagePackライブラリ読み込み失敗 | **MessagePackLoadFailureResponse** | 500 Internal Server Error | |
+| コマンド未指定（クライアント） | **Client::CommandNotSpecifiedResponse** | 400 Bad Request | エラー扱い |
+| コマンド未指定（WebIf） | **WebIf::CommandNotSpecifiedResponse** | 200 OK | 動作環境チェック |
+| コマンド未検出 | **CommandNotFoundResponse** | 400 Bad Request | |
+| コマンド実行成功 | **SuccessResponse** | 200 OK | コマンドの実行結果を含む |
+| コマンド実行失敗 | **FailureResponse** | 200 OK | 例外の内容を含む |
