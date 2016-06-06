@@ -40,7 +40,7 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 
 ![HttpRequestParseResult](images/http_request_parse_result.png)
 
-**DodontoF::HttpRequestParseResult**クラス。主な役割はメッセージデータの格納。そのほかに以下を含める。
+**DodontoF::HttpRequestParseResult**クラス。自前で書いたCGI処理やSinatra部分はHTTPリクエストを解析し、共通形式としてこれを生成する。主な役割はメッセージデータの格納。そのほかに以下を含める。
 
 * HTTPメソッド
 * Webインターフェース経由かどうか
@@ -100,3 +100,6 @@ CGI処理を自前で書く場合とSinatraアプリとして書く場合とで�
 | コマンド未検出 | **CommandNotFoundResponse** | 400 Bad Request | |
 | コマンド実行成功 | **SuccessResponse** | 200 OK | コマンドの実行結果を含む |
 | コマンド実行失敗 | **FailureResponse** | 200 OK | 例外の内容を含む |
+
+## HTTPレスポンス構成要素集合
+**DodontoF::HttpResponseElementSet**クラス。HTTPレスポンスの生成に必要な要素を集めたもの。自前で書いたCGI処理やSinatra部分は、共通形式であるこれを受け取ってHTTPレスポンスを生成する。
