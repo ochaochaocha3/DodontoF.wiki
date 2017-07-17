@@ -17,12 +17,69 @@
 * uploadFile
 * uploadReplayData
 
+# getParamsFromRequestDataを使っているコマンド
+
+* addBotTable
+* addCard
+* addCardZone
+* addCharacter
+* addEffect
+* addResource
+* changeBotTable
+* changeCharacter
+* changeEffect
+* changeEffectsAll
+* changeImageTags
+* changeMap
+* changePlayRoom
+* changeResource
+* changeResourcesAll
+* changeRoundTime
+* checkRoomStatus
+* clearCharacterByType
+* createPlayRoom
+* deleteImage
+* drawCard
+* drawOnMap
+* drawTargetCard
+* drawTargetTrushCard
+* dumpTrushCards
+* enterWaitingRoomCharacter
+* exitWaitingRoomCharacter
+* getCardList
+* getMountCardInfos
+* getPlayRoomStates
+* getTrushMountCardInfos
+* initCards
+* load
+* loginPassword
+* logout
+* moveCharacter
+* refresh
+* removeBotTable
+* removeCharacter
+* removeEffect
+* removePlayRoom
+* removeReplayData
+* removeResource
+* requestReplayDataList
+* resurrectCharacter
+* returnCard
+* returnCardToMount
+* saveAllData
+* sendChatMessage
+* sendChatMessageAll
+* sendDiceBotChatMessage
+* shuffleCards
+* shuffleForNextRandomDungeon
+* shuffleOnlyMountCards
+* uploadImageData
+* uploadImageUrl
+
 # コマンドではないがgetParamsFromRequestDataを使っているメソッド
 
 * loadFromJsonData
 * uploadFileBase
-
-# 差分
 
 ```diff
 --- sorted_commands.txt	2017-07-17 14:14:11.000000000 +0900
